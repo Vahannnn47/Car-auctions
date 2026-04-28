@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Detail – CopartLive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0a0a0f;
+      --surface:  #13131a;
+      --surface2: #1c1c28;
+      --border:   #2a2a3d;
+      --accent:   #e63946;
+      --accent2:  #ff6b6b;
+      --text:     #e8e8f0;
+      --muted:    #7a7a9a;
+      --radius:   14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex; align-items: center; gap: 20px;
+      height: 64px;
+    }
+    .back-link {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--muted); text-decoration: none;
+      font-size: 14px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text); }
+    .logo {
+      font-size: 20px; font-weight: 800;
+      background: linear-gradient(135deg, #e63946, #ff8c42);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; text-decoration: none;
+    }
+    .logo span { font-weight: 300; color: var(--muted); -webkit-text-fill-color: var(--muted); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 24px; }
+
+    #status {
+      text-align: center; padding: 80px;
+      color: var(--muted); font-size: 16px;
+    }
+
+    /* ── TWO-COL LAYOUT ── */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+    }
+
+    /* ── IMAGE SECTION ── */
+    .image-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .main-image {
+      width: 100%; height: 420px; object-fit: cover;
+      display: block; background: var(--surface2);
+    }
+    .no-img-big {
+      width: 100%; height: 420px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--muted); gap: 12px; font-size: 15px;
+    }
+    .no-img-big .icon { font-size: 80px; }
+
+    .image-meta {
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .live-badge {
+      background: var(--accent);
+      color: white; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* ── INFO PANEL ── */
+    .info-col {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .car-title {
+      font-size: 22px; font-weight: 700;
+      line-height: 1.3; margin-bottom: 12px;
+    }
+    .car-price {
+      font-size: 38px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+    .car-price.no-price {
+      font-size: 20px; color: var(--muted);
+      -webkit-text-fill-color: var(--muted); font-weight: 400;
+    }
+
+    .btn-primary {
+      display: block; width: 100%;
+      padding: 14px 20px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #c0392b);
+      color: white; text-align: center;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none; border: none;
+      box-shadow: 0 6px 24px rgba(230,57,70,0.4);
+      transition: all 0.25s; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(230,57,70,0.55); }
+
+    .btn-secondary {
+      display: block; width: 100%;
+      padding: 12px 20px; border-radius: 10px;
+      background: var(--surface2); color: var(--text);
+      text-align: center; font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.2s; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--text); background: var(--border); }
+
+    /* ── SPEC GRID ── */
+    .specs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .specs-card h3 {
+      font-size: 13px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .spec-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .spec-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px;
+    }
+    .spec-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .spec-value { font-size: 15px; font-weight: 600; }
+
+    /* ── TIMESTAMP ── */
+    .scraped-at {
+      font-size: 12px; color: var(--muted);
+      text-align: center; padding: 4px 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .main-image { height: 260px; }
+      .no-img-big { height: 260px; }
+    }
+    @media (max-width: 480px) {
+      header { padding: 0 16px; }
+      .container { padding: 0 14px; margin-top: 20px; }
+      .car-title { font-size: 18px; }
+      .car-price { font-size: 28px; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="back-link" href="/">← Back to listings</a>
+    <a class="logo" href="/">Copart<span>Live</span></a>
+  </header>
+
+  <div class="container">
+    <div id="status">Loading car details…</div>
+
+    <div class="detail-grid" id="detail" style="display:none">
+
+      <!-- LEFT: IMAGE -->
+      <div class="image-col">
+        <div id="img-wrap">
+          <div class="no-img-big"><span class="icon">🚗</span><span>Loading…</span></div>
+        </div>
+        <div class="image-meta">
+          <span class="live-badge">LIVE AUCTION</span>
+          <span id="scraped-label"></span>
+        </div>
+      </div>
+
+      <!-- RIGHT: INFO -->
+      <div class="info-col">
+
+        <div class="price-card">
+          <div class="car-title" id="car-title">—</div>
+          <div class="car-price" id="car-price">—</div>
+          <a id="car-link" class="btn-primary" href="#" target="_blank">View on Copart ↗</a>
+          <br>
+          <a href="/" class="btn-secondary">← Back to all listings</a>
+        </div>
+
+        <div class="specs-card">
+          <h3>Vehicle Details</h3>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">Year</div>
+              <div class="spec-value" id="spec-year">—</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Make</div>
+              <div class="spec-value" id="spec-make">—</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Model</div>
+              <div class="spec-value" id="spec-model">—</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Location</div>
+              <div class="spec-value" id="spec-location">—</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="scraped-at" id="scraped-note"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const carId = {{ car_id }};
+
+    async function loadCar() {
+      const res = await fetch(`/api/cars/${carId}`);
+      const car = await res.json();
+
+      if (car.error) {
+        document.getElementById('status').textContent = 'Car not found.';
+        return;
+      }
+
+      document.getElementById('status').style.display = 'none';
+      document.getElementById('detail').style.display = 'grid';
+
+      // Image
+      const imgWrap = document.getElementById('img-wrap');
+      if (car.image_url) {
+        const img = document.createElement('img');
+        img.className = 'main-image';
+        img.alt = car.title;
+        img.src = car.image_url;
+        img.onerror = () => {
+          imgWrap.innerHTML = '<div class="no-img-big"><span class="icon">🚗</span><span>Image not available</span></div>';
+        };
+        imgWrap.innerHTML = '';
+        imgWrap.appendChild(img);
+      } else {
+        imgWrap.innerHTML = '<div class="no-img-big"><span class="icon">🚗</span><span>No Image Available</span></div>';
+      }
+
+      // Title & Price
+      document.getElementById('car-title').textContent = car.title || '—';
+
+      const priceEl = document.getElementById('car-price');
+      if (car.price != null) {
+        priceEl.textContent = '$' + Number(car.price).toLocaleString();
+        priceEl.classList.remove('no-price');
+      } else {
+        priceEl.textContent = 'Bid – price not listed';
+        priceEl.classList.add('no-price');
+      }
+
+      // Link
+      const link = document.getElementById('car-link');
+      if (car.source_url) { link.href = car.source_url; }
+      else { link.style.display = 'none'; }
+
+      // Specs
+      document.getElementById('spec-year').textContent     = car.year     || '—';
+      document.getElementById('spec-make').textContent     = car.make     || '—';
+      document.getElementById('spec-model').textContent    = car.model    || '—';
+      document.getElementById('spec-location').textContent = car.location || '—';
+
+      // Scraped timestamp
+      if (car.scraped_at) {
+        const d = new Date(car.scraped_at);
+        document.getElementById('scraped-label').textContent = 'Scraped ' + d.toLocaleDateString();
+        document.getElementById('scraped-note').textContent  = 'Data last updated: ' + d.toLocaleString();
+      }
+
+      // Page title
+      document.title = (car.title || 'Car Detail') + ' – CopartLive';
+    }
+
+    loadCar();
+  </script>
+</body>
+</html>
